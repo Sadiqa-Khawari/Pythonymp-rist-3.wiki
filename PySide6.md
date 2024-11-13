@@ -95,3 +95,10 @@ if label != None:
     # Muutetaan label-elementin sisältö
     label.setText('Muutettu tekstiä')
 ```
+
+## Python-tiedostoksi käännetty käyttöliittymä
+Joskus on helpompa käsitellä käyttö
+komennolla `Pyside6-uic mainWindow.ui -o ui_MainWindow.py`. Konvertoidun tiedo
+```Python
+```
+
