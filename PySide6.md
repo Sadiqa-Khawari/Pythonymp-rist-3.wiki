@@ -83,10 +83,9 @@ window.show()
 app.exec()
 ```
 
-> ⚠️  Jos VisualStudio Codessa on koodin analysointi käytössä, esim. tietotyyppitarkistusten takia, edellinen koodi merkitään virheelliseksi. Kun se on pois käytöstä, koodi toimii. Jos tarkistus halutaan pitää käytössä on tarkistettava, että osoitin palauttaa muun kuin tyhjän arvon. Seuraavassa koodikatkelmassa tarkistus on päällä.
+> ⚠️  Jos VisualStudio Codessa on koodin analysointi käytössä, esim. tietotyyppitarkistusten takia, edellinen koodi merkitään virheelliseksi. Kun se on pois käytöstä, koodi toimii. Jos tarkistus halutaan pitää käytössä on tarkistettava, että osoitin palauttaa muun kuin tyhjän arvon. Seuraavassa koodikatkelmassa tarkistus on päällä. Asetus löytyy: Extensions-Pylance-Manage-Python>Analysis: TypeCheckingMode
 
 ```Python
-```
 # Luodaan osoitin (pointer), joka viittaa käyttöliittymän elementtiin label
 label = window.findChild(QtWidgets.QLabel, 'label')
 
@@ -95,3 +94,4 @@ if label != None:
 
     # Muutetaan label-elementin sisältö
     label.setText('Muutettu tekstiä')
+```
