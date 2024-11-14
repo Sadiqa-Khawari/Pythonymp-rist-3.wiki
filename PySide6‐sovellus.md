@@ -136,6 +136,7 @@ window.show()
 # Käynnistetään sovellus ja tapahtumienkäsittelijä
 app.exec()
 ```
+
 Seurava 
 ```Python
 # -*- coding: utf-8 -*-
