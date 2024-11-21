@@ -8,3 +8,26 @@ self.firstNameLineEdit.editingFinished.connect(self.beautifyFirstName)
 def beautifyFirstName(self):
     self.firstNameLineEdit.text().title()
 ´´´
+Slot:n metodi muuttaa etunimen alkukirjaimet isoiksi. Metodille ei ole määritelty muita argumentteja kuin luokasta myöhemmin luotavaan olioon viittaava self.
+
+Jos metodille on tarpeen välittää parametreja, joudutaan käyttämään välittävää metodia, koska connect-metodi välittää editingFinished-tapahtumasta useita eri tietoja. Ne aiheuttavat ajonaikaisen virheen, mikäli slot-metodi käytää muita argumentteja self:n lisäksi. Seuraavassa esimerkissä slot-metodille halutaan välittää parametrina elementin tiedot:
+´´´Python
+# Define a signal rised by leaving firstNameLineEdit element alfter editing it
+self.firstNameLineEdit.editingFinished.connect(self.agentMehtod)
+
+# Define a slot ie. a intermediate method to call when the signal is rised
+def agentMethod(self):
+    
+    # Call the real method with an element argument
+    self.beautifyLineEdit(self.firstNameLineEdit)
+
+
+# Define the actual method with an argument
+def beautifyLineEdit(self, element):
+    element.text().title()
+```
+Koodia voi tarvittaessa lyhentää kirjoittamalla agenttimetodin anonyyminä funktiona signaalin määritykseen:
+```Python
+ self.lastNameLineEdit.editingFinished.connect(lambda: self.beautifyElement(self.firstNameLineEdit))
+```
+lambda korvaa välittäjämetodin agentMethod. connect-metodi kutsuu lambda-funktiota, joka puolestaan kutsuu lopullista beautifyElement-metodia ja välittää sille parametrina käsiteltävän firstNameLineEdit-elementin. Lambda-funtio on kuitenkin aina kirjoitettava yhdelle riville, jolloin se ei voi sisältää kehittyneitä rakenteita.
