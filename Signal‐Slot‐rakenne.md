@@ -8,6 +8,7 @@ self.firstNameLineEdit.editingFinished.connect(self.beautifyFirstName)
 def beautifyFirstName(self):
     self.firstNameLineEdit.text().title()
 ´´´
+
 Slot:n metodi muuttaa etunimen alkukirjaimet isoiksi. Metodille ei ole määritelty muita argumentteja kuin luokasta myöhemmin luotavaan olioon viittaava self.
 
 Jos metodille on tarpeen välittää parametreja, joudutaan käyttämään välittävää metodia, koska connect-metodi välittää editingFinished-tapahtumasta useita eri tietoja. Ne aiheuttavat ajonaikaisen virheen, mikäli slot-metodi käytää muita argumentteja self:n lisäksi. Seuraavassa esimerkissä slot-metodille halutaan välittää parametrina elementin tiedot:
