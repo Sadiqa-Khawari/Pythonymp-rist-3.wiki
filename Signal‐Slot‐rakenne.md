@@ -26,6 +26,7 @@ def agentMethod(self):
 def beautifyLineEdit(self, element):
     element.text().title()
 ```
+
 Koodia voi tarvittaessa lyhentää kirjoittamalla agenttimetodin anonyyminä funktiona signaalin määritykseen:
 ```Python
  self.lastNameLineEdit.editingFinished.connect(lambda: self.beautifyElement(self.firstNameLineEdit))
